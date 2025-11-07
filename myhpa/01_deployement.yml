@@ -1,0 +1,29 @@
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: hpa-demo-deployment
+
+spec:
+ selector:
+   matchLabels:
+     run: hpa-demo-deployment     # Selector
+
+ replicas: 1
+ template:
+   metadata:
+     labels:
+       run: hpa-demo-deployment   # Label
+
+   spec:
+     containers:
+     - name: hpa-demo-deployment 
+       image: k8s.gcr.io/hpa-example      # Image from ECR (generate CPU load when you send requests)
+       ports:
+       - containerPort: 80
+
+       resources:
+         limits:
+           cpu: "500m"
+         requests:      
+           cpu: "200m"

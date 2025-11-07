@@ -1,0 +1,18 @@
+apiVersion: batch/v1
+kind: Job
+
+metadata:
+  name: parallel-job
+
+spec:
+  parallelism: 5                                                         # Runs 5 pods in parallel
+  template:
+    metadata:
+      name: testjob                                                      # Lable
+    
+    spec:
+      containers:
+      - name: mycont
+        image: ubuntu
+        command: ["/bin/bash", "-c", "echo Hello-ilango; sleep 20"]
+      restartPolicy: Never                                                # POD should never get restarted 

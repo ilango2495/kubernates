@@ -1,0 +1,22 @@
+kind: ReplicaSet           # object type
+apiVersion: apps/v1
+
+metadata:
+ name: myreplicaset
+
+spec:
+ replicas: 2              # desired number of pods
+ selector:                # tells controller, which pods to watch/belong to this replication controller
+  matchLabels:
+   myname: ilango          # these must match the labels
+
+ template:                 # template element defines a template to launch a new pod
+  metadata:
+   labels:                # selector values need to match the labels given in the pod template
+    myname: ilango
+
+  spec:
+   containers:
+    - name: c00
+      image: ubuntu
+      command: ["/bin/bash", "-c", "while true; do echo Hello-ilango; sleep 5 ; done"]

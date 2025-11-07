@@ -1,0 +1,12 @@
+kind: PersistentVolumeClaim
+apiVersion: v1
+metadata:
+  name: myefsvlclaim
+
+spec:
+  volumeName: myefspv                 
+  accessModes:
+    - ReadWriteMany
+  resources:
+    requests:
+      storage: 2Gi

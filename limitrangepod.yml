@@ -1,0 +1,30 @@
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: mydeployments
+
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      objtype: deployment
+
+  template:
+    metadata:
+      labels:
+        objtype: deployment
+
+    spec:
+      containers:
+        - name: c00
+          image: ubuntu
+          command: ["/bin/bash", "-c", "while true; do echo Hello-ilango; sleep 5; done"]
+
+          resources:
+            requests:                                  # Minimum CPU & Memory request (fits within the LimiRange)
+             cpu: "100m"
+             memory: "100Mi"
+            limits:                                     # Maximum CPU & Memory limit (fits within the LimitRange)
+             cpu: "300m"
+             memory: "300Mi"

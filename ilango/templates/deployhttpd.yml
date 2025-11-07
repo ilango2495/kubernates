@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mydeployments
+
+spec:
+  replicas: 4
+  selector:
+   matchLabels:
+      app: deployment
+
+  template:
+    metadata:
+      labels:
+        app: deployment
+    spec:
+     containers:
+      - name: c00
+        image: httpd
+        ports:
+        - containerPort: 80
+

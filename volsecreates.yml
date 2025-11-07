@@ -1,0 +1,20 @@
+kind: Pod
+apiVersion: v1
+
+metadata:
+  name: myvolsecret
+
+spec:
+  containers:
+  - name: c01
+    image: ubuntu
+    command: ["/bin/bash", "-c", "while true; do echo 'hello elango'; sleep 5; done"]
+
+    volumeMounts:
+      - name: testsecret       # Volume name
+        mountPath: "/tmp/mysecrets"
+
+  volumes:
+  - name: testsecret              # Volume name
+    secret:
+       secretName: mytestsecret    # this should match the secret name created in the first step

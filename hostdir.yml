@@ -1,0 +1,20 @@
+kind: Pod
+apiVersion: v1
+
+metadata:
+  name: mypod
+
+spec:
+  containers:
+  - name: c01
+    image: ubuntu
+    command: ["/bin/bash", "-c", "while true; do echo 'Container c01 is running'; sleep 1000; done"] # while loop
+
+    volumeMounts:
+    - mountPath: /tmp/contdir            # folder inside c1 container to map to volume
+      name: testvolume                    # hostpath volume name
+   
+  volumes:
+  - name: testvolume                      # hostpath volume name
+    hostPath:
+     path: /tmp/hostdir              # hostpath volume's directory on host

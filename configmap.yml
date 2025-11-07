@@ -1,0 +1,24 @@
+kind: Pod
+apiVersion: v1
+
+metadata:
+  name: myvolconfig
+
+spec:
+  containers:
+  - name: c01
+    image: ubuntu
+    command: ["/bin/bash", "-c", "while true; do echo 'hello elango'; sleep 5; done"]
+
+    volumeMounts:
+     - name: testconfigmap                    # Volume name
+       mountPath: "/tmp/config"               # (this is directory inside container. the config files wil be mounted here)
+
+  volumes:
+  - name: testconfigmap                       # Volume name
+    configMap:
+      name: mymap                             # this should match the config map name created in the first step
+      items:
+      - key: samplefile                       # the name of the file used while creating the configmap
+        path: samplefile                      # In the container, the file in which you want to save (Designation). If you don't give any name, default file i.e. /tmp/config/samplefile inside container
+

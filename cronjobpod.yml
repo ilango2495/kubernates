@@ -1,0 +1,18 @@
+apiVersion: batch/v1
+kind: CronJob
+
+metadata:
+  name: cron-job
+
+spec:
+ schedule: "* * * * *"                                                 # Everyone minute
+ jobTemplate: 
+  spec:
+   template:
+    spec:
+      containers:
+      - name: mycont
+        image: ubuntu
+        command: ["/bin/bash", "-c", "echo Hello-ilango; sleep 20"]
+      restartPolicy: Never                                             # Terminated pod won't get started again. New pod gets created in place of it. 
+

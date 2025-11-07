@@ -1,0 +1,18 @@
+kind: Pod
+apiVersion: v1
+
+metadata:
+  name: myenconfig
+
+spec:
+  containers:
+  - name: c01
+    image: ubuntu
+    command: ["/bin/bash", "-c", "while true; do echo 'hello elango'; sleep 5; done"]
+
+    env:
+    - name: MYENV                     # env name in which samplefile file content is stored
+      valueFrom:
+        configMapKeyRef:
+           name: mymap         # name of the secret object
+           key: samplefile          # name of the file (content inside file acts as value)

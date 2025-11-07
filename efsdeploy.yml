@@ -1,0 +1,31 @@
+kind: Deployment
+apiVersion: apps/v1
+
+metadata:
+  name: efspvdeploy
+
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: mypv
+
+  template:
+    metadata:
+      labels:
+       app: mypv
+
+    spec:
+      containers:
+      - name: app
+        image: ubuntu
+        command: ["/bin/bash", "-c", "while true; do echo 'Container c01 is running'; sleep 1000; done"] 
+
+        volumeMounts:
+        - name: myvolume
+          mountPath: "/tmp/contvol"        # this directory will be created inside container
+
+      volumes:
+      - name: myvolume                     # Name of the persistent volume
+        persistentVolumeClaim:
+         claimName: myefsvlclaim           # PV Claim that we created earlier

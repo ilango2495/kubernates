@@ -1,0 +1,24 @@
+kind: Pod
+apiVersion: v1
+
+metadata:
+  name: myvolsecret
+
+spec:
+  containers:
+  - name: c01
+    image: ubuntu
+    command: ["/bin/bash", "-c", "while true; do echo 'hello elango'; sleep 5; done"]
+
+    env:
+    - name: MYENVUSER                 # env name in which username.txt file content is stored
+      valueFrom:
+        secretKeyRef:
+           name: mytestsecret         # name of the secret object
+           key: username.txt          # name of the file (content inside file acts as value)
+
+    - name: MYPASSWORD
+      valueFrom:
+        secretKeyRef:
+          name: mytestsecret
+          key: password.txt

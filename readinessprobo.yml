@@ -1,0 +1,18 @@
+kind: Pod
+apiVersion: v1
+
+metadata:
+  name: mypod
+
+spec:
+      containers:
+      - name: c00
+        image: httpd
+        ports:
+          - containerPort: 80
+
+        readinessProbe:                  # Define the health check
+          initialDelaySeconds: 10        # Healthcheck for readiness (Perios seconds, timeout seconds will be taken as default)
+          httpGet:                       # HTTP URL to check periodically 
+            path: /                      # It checks by running " curl http://localhost/" under /dir
+            port: 80                     # Specific port to check

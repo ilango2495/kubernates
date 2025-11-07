@@ -1,0 +1,21 @@
+kind: Pod
+apiVersion: v1
+
+metadata:
+  name: mypod
+
+spec:
+      containers:
+      - name: mycont
+        image: ubuntu
+        command: ["/bin/bash", "-c", "touch /tmp/myfile; sleep 100000"]
+
+        livenessProbe:                  # Define the health check
+          exec:
+            command:                    #Command to run periodically
+            - cat
+            - /tmp/myfile
+
+          initialDelaySeconds: 5        # Wait 5 seconds before running the first probe
+          periodSeconds: 5              # Run the command every 5 seconds
+          timeoutSeconds: 30            # wait up to 30 secounds max to get response  

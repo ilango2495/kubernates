@@ -1,0 +1,15 @@
+apiVersion: autoscaling/v1
+kind: HorizontalPodAutoscaler
+
+metadata:
+  name: hpa-demo-deployment
+
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: hpa-demo-deployment       # tells the HPA which Deployemnt to scale
+
+  minReplicas: 2
+  maxReplicas: 10
+  targetCPUUtilizationPercentage: 50
